@@ -83,7 +83,7 @@ export function Hero({ isRevealed }: HeroProps) {
           {...fadeUp(0.9)}
           className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light leading-none tracking-wide"
         >
-          {wedding.brideName}
+          {wedding.brideName}xon
         </motion.h1>
 
         <motion.p
