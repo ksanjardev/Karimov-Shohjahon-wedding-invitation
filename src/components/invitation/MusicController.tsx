@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 import { wedding } from '../../config/wedding'
+import { useI18n } from '../../i18n'
 
 export function MusicController({ isActive }: { isActive: boolean }) {
+  const { t } = useI18n()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [isPlaying, setIsPlaying] = useState(true)
   const [isMuted, setIsMuted] = useState(false)
@@ -49,7 +51,7 @@ export function MusicController({ isActive }: { isActive: boolean }) {
   }
 
   if (!isActive || !music) return null
-  return <AnimatePresence><motion.button initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .5, duration: .4 }} onClick={toggleSound} aria-label={isMuted ? 'Turn on background music' : 'Mute background music'} className="fixed right-5 top-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/10 bg-ivory/85 text-charcoal shadow-sm backdrop-blur-md transition-colors hover:border-champagne/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60">
+  return <AnimatePresence><motion.button initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .5, duration: .4 }} onClick={toggleSound} aria-label={isMuted ? t.soundOn : t.soundOff} className="fixed right-5 top-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/10 bg-ivory/85 text-charcoal shadow-sm backdrop-blur-md transition-colors hover:border-champagne/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60">
     {isPlaying && !isMuted ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
   </motion.button></AnimatePresence>
 }

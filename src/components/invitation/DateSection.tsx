@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion'
 import { wedding } from '../../config/wedding'
 import { Countdown } from './Countdown'
+import { useI18n } from '../../i18n'
 
 export function DateSection() {
+  const { t, locale } = useI18n()
+  const date = new Date(2026, 7, 29)
+  const localeCode = locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
   return (
     <section className="relative py-24 sm:py-32 md:py-40 px-6 bg-charcoal text-ivory overflow-hidden">
       {/* Subtle texture */}
@@ -22,7 +26,7 @@ export function DateSection() {
           transition={{ duration: 0.7 }}
           className="font-sans text-[10px] uppercase tracking-ultra text-champagne/70 mb-12"
         >
-          Save the date
+          {t.save}
         </motion.p>
 
         <motion.div
@@ -33,13 +37,13 @@ export function DateSection() {
           className="flex flex-col items-center gap-2 sm:gap-4"
         >
           <span className="font-sans text-xs sm:text-sm uppercase tracking-widest text-ivory/60">
-            {wedding.dayOfWeek}
+            {new Intl.DateTimeFormat(localeCode, { weekday: 'long' }).format(date)}
           </span>
           <span className="font-serif text-7xl sm:text-8xl md:text-9xl font-light leading-none text-ivory">
             {wedding.dayNumber}
           </span>
           <span className="font-serif text-3xl sm:text-4xl font-light italic text-champagne/80">
-            {wedding.month}
+            {new Intl.DateTimeFormat(localeCode, { month: 'long' }).format(date)}
           </span>
           <span className="font-sans text-sm uppercase tracking-ultra text-ivory/50">
             {wedding.year}
@@ -55,7 +59,7 @@ export function DateSection() {
         >
           <div className="mx-auto mb-10 h-px w-16 bg-gradient-to-r from-transparent via-champagne/40 to-transparent" />
           <p className="font-serif text-lg sm:text-xl italic text-ivory/60 mb-10">
-            Counting down to forever
+            {t.counting}
           </p>
           <Countdown variant="dark" className="max-w-lg mx-auto" />
         </motion.div>

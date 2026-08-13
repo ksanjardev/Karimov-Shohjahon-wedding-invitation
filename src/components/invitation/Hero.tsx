@@ -4,6 +4,7 @@ import { ScrollIndicator } from '../ui/ScrollIndicator'
 import { FloatingParticles } from '../ui/FloatingParticles'
 import { GrainOverlay } from '../ui/GrainOverlay'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useI18n } from '../../i18n'
 
 interface HeroProps {
   isRevealed: boolean
@@ -11,6 +12,7 @@ interface HeroProps {
 
 export function Hero({ isRevealed }: HeroProps) {
   const reducedMotion = useReducedMotion()
+  const { t, locale } = useI18n()
 
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: reducedMotion ? 0 : 30 },
@@ -24,13 +26,18 @@ export function Hero({ isRevealed }: HeroProps) {
       <div className="absolute inset-0">
         <motion.div
           className="absolute inset-0"
-          animate={reducedMotion ? {} : { scale: [1.05, 1.12] }}
-          transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+          animate={reducedMotion ? {} : { scale: [1, 1.35] }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            repeatType: 'reverse',
+            ease: 'easeInOut',
+          }}
         >
           <img
             src={wedding.heroImage}
-            alt=""
-            className="h-full w-full object-cover"
+            alt={`${wedding.groomName} and ${wedding.brideName}`}
+            className="h-full w-full object-cover object-center"
             loading="eager"
             fetchPriority="high"
           />
@@ -56,7 +63,7 @@ export function Hero({ isRevealed }: HeroProps) {
           {...fadeUp(0.3)}
           className="font-sans text-[10px] sm:text-xs uppercase tracking-ultra text-ivory/70 mb-8"
         >
-          Together with their families
+          {t.together}
         </motion.p>
 
         <motion.h1
@@ -76,14 +83,14 @@ export function Hero({ isRevealed }: HeroProps) {
           {...fadeUp(0.9)}
           className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light leading-none tracking-wide"
         >
-          {wedding.brideName}xon
+          {wedding.brideName}
         </motion.h1>
 
         <motion.p
           {...fadeUp(1.1)}
           className="mt-10 sm:mt-14 font-sans text-sm sm:text-base font-light tracking-wide text-ivory/80 max-w-md mx-auto leading-relaxed"
         >
-          are delighted to invite you to celebrate their wedding
+          {t.invite}
         </motion.p>
 
         <motion.div
@@ -91,10 +98,10 @@ export function Hero({ isRevealed }: HeroProps) {
           className="mt-8 sm:mt-10 flex flex-col items-center gap-2"
         >
           <span className="font-sans text-[10px] uppercase tracking-ultra text-champagne/70">
-            {wedding.dayOfWeek}
+            {new Intl.DateTimeFormat(locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'long' }).format(new Date(2026, 7, 29))}
           </span>
           <span className="font-serif text-2xl sm:text-3xl font-light tracking-wider">
-            {wedding.formattedDate}
+            {new Intl.DateTimeFormat(locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 7, 29))}
           </span>
         </motion.div>
       </div>

@@ -9,13 +9,16 @@ import { Venue } from './components/invitation/Venue'
 import { MusicController } from './components/invitation/MusicController'
 import { BackToTop } from './components/ui/BackToTop'
 import { Heritage } from './components/invitation/Heritage'
+import { I18nProvider } from './i18n'
+import { LanguageSwitcher } from './components/ui/LanguageSwitcher'
 
 
 function App() {
   const [isOpened, setIsOpened] = useState(false)
 
   return (
-    <>
+    <I18nProvider><>
+      <LanguageSwitcher />
       <AnimatePresence>
         {!isOpened && (
           <InvitationOpening
@@ -58,7 +61,7 @@ function App() {
       <MusicController isActive={isOpened} />
 
       {isOpened && <BackToTop />}
-    </>
+    </></I18nProvider>
   )
 }
 
