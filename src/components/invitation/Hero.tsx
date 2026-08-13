@@ -1,0 +1,103 @@
+import { motion } from 'framer-motion'
+import { wedding } from '../../config/wedding'
+import { ScrollIndicator } from '../ui/ScrollIndicator'
+import { FloatingParticles } from '../ui/FloatingParticles'
+import { GrainOverlay } from '../ui/GrainOverlay'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+
+interface HeroProps {
+  isRevealed: boolean
+}
+
+export function Hero({ isRevealed }: HeroProps) {
+  const reducedMotion = useReducedMotion()
+
+  const fadeUp = (delay: number) => ({
+    initial: { opacity: 0, y: reducedMotion ? 0 : 30 },
+    animate: isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: reducedMotion ? 0 : 30 },
+    transition: { duration: 1, delay, ease: [0.22, 1, 0.36, 1] },
+  })
+
+  return (
+    <section className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden">
+      {/* Background image with slow drift */}
+      <div className="absolute inset-0">
+        <motion.div
+          className="absolute inset-0"
+          animate={reducedMotion ? {} : { scale: [1.05, 1.12] }}
+          transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+        >
+          <img
+            src={wedding.heroImage}
+            alt=""
+            className="h-full w-full object-cover"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/30 to-charcoal/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ivory/20 via-transparent to-transparent" />
+      </div>
+
+      <FloatingParticles count={14} />
+      <GrainOverlay />
+
+      {/* Soft light */}
+      <div
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[60%] w-[80%] opacity-30"
+        style={{
+          background: 'radial-gradient(ellipse at center top, rgba(196,168,130,0.25) 0%, transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center text-ivory">
+        <motion.p
+          {...fadeUp(0.3)}
+          className="font-sans text-[10px] sm:text-xs uppercase tracking-ultra text-ivory/70 mb-8"
+        >
+          Together with their families
+        </motion.p>
+
+        <motion.h1
+          {...fadeUp(0.5)}
+          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light leading-none tracking-wide"
+        >
+          {wedding.groomName}
+        </motion.h1>
+
+        <motion.div {...fadeUp(0.7)} className="my-4 sm:my-6">
+          <span className="font-serif text-2xl sm:text-3xl italic text-champagne/80">&</span>
+        </motion.div>
+
+        <motion.h1
+          {...fadeUp(0.9)}
+          className="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light leading-none tracking-wide"
+        >
+          {wedding.brideName}
+        </motion.h1>
+
+        <motion.p
+          {...fadeUp(1.1)}
+          className="mt-10 sm:mt-14 font-sans text-sm sm:text-base font-light tracking-wide text-ivory/80 max-w-md mx-auto leading-relaxed"
+        >
+          are delighted to invite you to celebrate their wedding
+        </motion.p>
+
+        <motion.div
+          {...fadeUp(1.3)}
+          className="mt-8 sm:mt-10 flex flex-col items-center gap-2"
+        >
+          <span className="font-sans text-[10px] uppercase tracking-ultra text-champagne/70">
+            {wedding.dayOfWeek}
+          </span>
+          <span className="font-serif text-2xl sm:text-3xl font-light tracking-wider">
+            {wedding.formattedDate}
+          </span>
+        </motion.div>
+      </div>
+
+      {isRevealed && <ScrollIndicator />}
+    </section>
+  )
+}

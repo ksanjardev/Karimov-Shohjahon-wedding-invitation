@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans font-light;
+    overflow-x: hidden;
+  }
+
+  .uzbek-pattern {
+    background-image: radial-gradient(circle at center, transparent 0 7px, currentColor 7.5px 8.5px, transparent 9px), linear-gradient(45deg, transparent 47%, currentColor 48% 52%, transparent 53%);
+    background-size: 38px 38px;
+    color: #c4a882;
+  }
+
+  .text-shadow { text-shadow: 0 2px 20px rgba(23, 21, 18, .5); }
+
+  ::selection {
+    @apply bg-champagne/30 text-charcoal;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

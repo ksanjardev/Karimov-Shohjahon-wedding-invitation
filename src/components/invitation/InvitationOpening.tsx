@@ -1,0 +1,27 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { GrainOverlay } from '../ui/GrainOverlay'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+
+export function InvitationOpening({ onOpen }: { onOpen: () => void }) {
+  const reduced = useReducedMotion()
+  const [opening, setOpening] = useState(false)
+  useEffect(() => {
+    const start = window.setTimeout(() => setOpening(true), reduced ? 450 : 1600)
+    const done = window.setTimeout(onOpen, reduced ? 900 : 5550)
+    return () => [start, done].forEach(window.clearTimeout)
+  }, [onOpen, reduced])
+
+  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .7 }} className="fixed inset-0 z-[100] overflow-hidden bg-ivory">
+    <motion.div animate={{ scale: opening && !reduced ? 1.03 : 1.08, opacity: opening ? 1 : 0 }} transition={{ duration: reduced ? .2 : 2.5, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 bg-[url('/images/hero.JPG')] bg-cover bg-center" />
+    <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/30 to-charcoal/70" />
+    <motion.div animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: reduced ? .2 : 1.2 }} className="absolute inset-0 z-30 bg-ivory" />
+    <motion.div animate={{ x: opening ? '-102%' : '0%' }} transition={{ duration: reduced ? .4 : 3.4, ease: [0.76, 0, .24, 1] }} className="absolute inset-y-0 left-0 z-40 w-[52%] origin-left bg-[#f3ecdf] shadow-[12px_0_35px_rgba(23,21,18,.22)]"><div className="h-full uzbek-pattern opacity-40" /></motion.div>
+    <motion.div animate={{ x: opening ? '102%' : '0%' }} transition={{ duration: reduced ? .4 : 3.4, ease: [0.76, 0, .24, 1] }} className="absolute inset-y-0 right-0 z-40 w-[52%] origin-right bg-[#f3ecdf] shadow-[-12px_0_35px_rgba(23,21,18,.22)]"><div className="h-full uzbek-pattern opacity-40" /></motion.div>
+    <motion.div animate={{ opacity: opening ? 0 : 1, scale: opening ? .96 : 1 }} transition={{ duration: reduced ? .15 : .7 }} className="absolute inset-0 z-[45] flex items-center justify-center"><CoverArt /></motion.div>
+    <div className="pointer-events-none absolute inset-4 z-50 border border-champagne/45 sm:inset-8" />
+    <GrainOverlay />
+  </motion.section>
+}
+
+function CoverArt() { return <div className="relative text-center"><p className="text-[9px] uppercase tracking-ultra text-stone">Wedding invitation</p><div className="mx-auto my-7 flex h-28 w-28 items-center justify-center rounded-full border border-champagne/60 bg-[#f3ecdf]"><span className="font-serif text-4xl text-burgundy">S <i>&</i> M</span></div><span className="text-[9px] uppercase tracking-[.42em] text-stone">An invitation awaits</span></div> }
