@@ -25,4 +25,14 @@ export function InvitationOpening({ onOpen }: { onOpen: () => void }) {
   </motion.section>
 }
 
-function CoverArt() { return <div className="relative text-center"><p className="text-[9px] uppercase tracking-ultra text-stone">Wedding invitation</p><div className="mx-auto my-7 flex h-28 w-28 items-center justify-center rounded-full border border-champagne/60 bg-[#f3ecdf]"><span className="font-serif text-4xl text-burgundy">S <i>&</i> M</span></div><span className="text-[9px] uppercase tracking-[.42em] text-stone">An invitation awaits</span></div> }
+function CoverArt() {
+  return <div className="relative flex w-full flex-col items-center text-center">
+    <p className="text-[9px] uppercase tracking-ultra text-stone">Wedding invitation</p>
+    <div className="my-7 flex h-28 w-28 items-center justify-center rounded-full border border-champagne/60 bg-[#f3ecdf]">
+      <span className="relative flex w-20 items-center justify-between font-serif text-[2rem] text-burgundy">
+        <span>Sh</span><i className="absolute left-1/2 -translate-x-1/2">&</i><span>M</span>
+      </span>
+    </div>
+    <span className="text-[9px] uppercase tracking-[.42em] text-stone">An invitation awaits</span>
+  </div>
+}

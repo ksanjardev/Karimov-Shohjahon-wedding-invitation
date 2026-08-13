@@ -14,7 +14,7 @@ export const wedding = {
   month: 'August',
   year: '2026',
   bottomImage: '/images/couple_camera_behind_in_garden_horizontal.JPG',
-  heroImage: '/images/couple_camera_behind_in_garden_horizontal.JPG',
+  heroImage: '/images/couple_together_hero_horizontal.jpg',
   story: 'Two paths, one journey, and a day we will remember forever. With their families beside them, Shohjahon and Madina invite you to share in the beginning of their next chapter.',
   storyImages: [
     { src: '/images/couple-1.JPG', alt: 'Shohjahon and Madina in a quiet moment together' },

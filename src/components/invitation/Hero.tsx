@@ -66,8 +66,10 @@ export function Hero({ isRevealed }: HeroProps) {
           {wedding.groomName}
         </motion.h1>
 
-        <motion.div {...fadeUp(0.7)} className="my-4 sm:my-6">
-          <span className="font-serif text-2xl sm:text-3xl italic text-champagne/80">&</span>
+        <motion.div {...fadeUp(0.7)} className="my-5 flex items-center justify-center gap-4 sm:my-7 sm:gap-6">
+          <span className="h-px w-10 bg-champagne/70 sm:w-14" />
+          <span className="font-serif text-4xl leading-none text-champagne sm:text-5xl">&amp;</span>
+          <span className="h-px w-10 bg-champagne/70 sm:w-14" />
         </motion.div>
 
         <motion.h1
