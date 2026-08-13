@@ -63,7 +63,7 @@ export function Venue() {
           >
             <iframe
               title={`Map of ${wedding.venue.name}`}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(wedding.venue.address)}&output=embed`}
+              src={`https://maps.app.goo.gl/nxnvRhLZR9SqiLph9`}
               className="h-full w-full border-0 grayscale-[30%] opacity-80"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
