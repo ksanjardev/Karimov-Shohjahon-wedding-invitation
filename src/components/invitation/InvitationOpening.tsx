@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { wedding } from '../../config/wedding'
 import { GrainOverlay } from '../ui/GrainOverlay'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
@@ -13,7 +14,7 @@ export function InvitationOpening({ onOpen }: { onOpen: () => void }) {
   }, [onOpen, reduced])
 
   return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .7 }} className="fixed inset-0 z-[100] overflow-hidden bg-ivory">
-    <motion.div animate={{ scale: opening && !reduced ? 1.03 : 1.08, opacity: opening ? 1 : 0 }} transition={{ duration: reduced ? .2 : 2.5, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 bg-[url('/images/hero.JPG')] bg-cover bg-center" />
+    <motion.div animate={{ scale: opening && !reduced ? 1.03 : 1.08, opacity: opening ? 1 : 0 }} transition={{ duration: reduced ? .2 : 2.5, ease: [0.22, 1, 0.36, 1] }} className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${wedding.heroImage})` }} />
     <div className="absolute inset-0 bg-gradient-to-b from-charcoal/50 via-charcoal/30 to-charcoal/70" />
     <motion.div animate={{ opacity: opening ? 0 : 1 }} transition={{ duration: reduced ? .2 : 1.2 }} className="absolute inset-0 z-30 bg-ivory" />
     <motion.div animate={{ x: opening ? '-102%' : '0%' }} transition={{ duration: reduced ? .4 : 3.4, ease: [0.76, 0, .24, 1] }} className="absolute inset-y-0 left-0 z-40 w-[52%] origin-left bg-[#f3ecdf] shadow-[12px_0_35px_rgba(23,21,18,.22)]"><div className="h-full uzbek-pattern opacity-40" /></motion.div>

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { MapPin, ExternalLink } from 'lucide-react'
+import { MapPin, ExternalLink, Navigation } from 'lucide-react'
 import { wedding } from '../../config/wedding'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Button } from '../ui/Button'
@@ -53,21 +53,20 @@ export function Venue() {
             </a>
           </div>
 
-          {/* Map placeholder */}
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="mt-12 aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden rounded-sm border border-charcoal/5 bg-stone/5"
+            className="relative mt-12 overflow-hidden border border-champagne/30 bg-burgundy px-6 py-12 text-ivory sm:px-12 sm:py-16"
           >
-            <iframe
-              title={`Map of ${wedding.venue.name}`}
-              src={`https://maps.app.goo.gl/nxnvRhLZR9SqiLph9`}
-              className="h-full w-full border-0 grayscale-[30%] opacity-80"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <div className="absolute inset-0 uzbek-pattern opacity-15" aria-hidden="true" />
+            <div className="relative mx-auto max-w-md text-center">
+              <Navigation className="mx-auto h-7 w-7 text-champagne" strokeWidth={1.25} aria-hidden="true" />
+              <p className="mt-5 font-sans text-[10px] uppercase tracking-ultra text-champagne">Our celebration awaits</p>
+              <p className="mt-3 font-serif text-3xl font-light">{wedding.venue.name}</p>
+              <p className="mt-4 font-sans text-sm font-light leading-relaxed text-ivory/75">Use the Google Maps button above for directions to the venue.</p>
+            </div>
           </motion.div>
         </motion.div>
       </div>

@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { wedding } from '../../config/wedding'
 
 export function Heritage() {
   return <section className="relative overflow-hidden bg-burgundy px-6 py-24 text-ivory sm:py-32" aria-labelledby="heritage-heading">
@@ -13,7 +12,7 @@ export function Heritage() {
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1 }} className="relative mx-auto w-full max-w-md">
         <div className="absolute -inset-3 border border-champagne/40" />
-        <img src={wedding.storyImages[0].src} alt={wedding.storyImages[0].alt} loading="lazy" className="relative aspect-[4/5] w-full object-cover" />
+        <img src="/images/couple_camera-behind_zoomed_out.JPG" alt="Shohjahon and Madina together in the garden" loading="lazy" className="relative aspect-[4/5] w-full object-cover" />
       </motion.div>
     </div>
   </section>

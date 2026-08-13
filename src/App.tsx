@@ -51,7 +51,7 @@ function App() {
 
             <div id="venue"><Venue /></div>
 
-            <FinalSection />
+            {/* <FinalSection /> */}
           </motion.main>
         )}
       </AnimatePresence>
