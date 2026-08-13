@@ -1,87 +1,55 @@
-import { useEffect, useRef, useCallback, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Volume2, VolumeX } from 'lucide-react'
 import { wedding } from '../../config/wedding'
 
-interface MusicControllerProps {
-  isActive: boolean
-}
-
-export function MusicController({ isActive }: MusicControllerProps) {
-  const music = wedding.music
+export function MusicController({ isActive }: { isActive: boolean }) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const hasStarted = useRef(false)
-  const userMuted = useRef(false)
-  const [isPlaying, setIsPlaying] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isMuted, setIsMuted] = useState(false)
+  const music = wedding.music
 
   useEffect(() => {
     if (!music) return
     const audio = new Audio(music)
     audio.loop = true
     audio.volume = 0.35
+    audio.muted = false
     audioRef.current = audio
-
     const onPlay = () => setIsPlaying(true)
     const onPause = () => setIsPlaying(false)
-
     audio.addEventListener('play', onPlay)
     audio.addEventListener('pause', onPause)
-
-    return () => {
-      audio.removeEventListener('play', onPlay)
-      audio.removeEventListener('pause', onPause)
-      audio.pause()
-      audioRef.current = null
-    }
+    return () => { audio.pause(); audio.removeEventListener('play', onPlay); audio.removeEventListener('pause', onPause); audioRef.current = null }
   }, [music])
 
-  const startMusic = useCallback(async () => {
-    if (!audioRef.current || hasStarted.current || userMuted.current) return
+  const beginPlayback = useCallback(async () => {
+    const audio = audioRef.current
+    if (!audio) return
     try {
-      await audioRef.current.play()
-      hasStarted.current = true
+      await audio.play()
     } catch {
-      // Autoplay blocked — user can tap unmute
+      // If the browser blocks audible autoplay, preserve a playing loop silently.
+      audio.muted = true
+      setIsMuted(true)
+      try { await audio.play() } catch { /* the music control remains available */ }
     }
   }, [])
 
-  useEffect(() => {
-    if (isActive) {
-      startMusic()
-    }
-  }, [isActive, startMusic])
+  useEffect(() => { if (isActive) void beginPlayback() }, [isActive, beginPlayback])
 
-  const toggleMute = async () => {
-    if (!audioRef.current) return
-
-    if (audioRef.current.paused) {
-      userMuted.current = false
-      try {
-        await audioRef.current.play()
-        hasStarted.current = true
-      } catch {
-        // Ignore
-      }
-    } else {
-      audioRef.current.pause()
-      userMuted.current = true
+  const toggleSound = async () => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (audio.paused) {
+      try { await audio.play() } catch { return }
     }
+    audio.muted = !audio.muted
+    setIsMuted(audio.muted)
   }
 
   if (!isActive || !music) return null
-
-  return (
-    <AnimatePresence>
-      <motion.button
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.5, duration: 0.4 }}
-        onClick={toggleMute}
-        aria-label={isPlaying ? 'Mute background music' : 'Play background music'}
-        className="fixed top-5 right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/10 bg-ivory/85 text-charcoal shadow-sm backdrop-blur-md transition-colors hover:border-champagne/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60"
-      >
-        {isPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-      </motion.button>
-    </AnimatePresence>
-  )
+  return <AnimatePresence><motion.button initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .5, duration: .4 }} onClick={toggleSound} aria-label={isMuted ? 'Turn on background music' : 'Mute background music'} className="fixed right-5 top-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-charcoal/10 bg-ivory/85 text-charcoal shadow-sm backdrop-blur-md transition-colors hover:border-champagne/50 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne/60">
+    {isPlaying && !isMuted ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+  </motion.button></AnimatePresence>
 }

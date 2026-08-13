@@ -29,7 +29,7 @@ export const wedding = {
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Osiyo%20to%27yxonasi',
   },
   events: [{ time: '20:00', title: 'Wedding Celebration' }] as WeddingEvent[],
-  music: undefined as string | undefined,
+  music: '/audio/song.mp3',
   finalMessage: 'Your presence will make this evening even more memorable. We look forward to celebrating together.',
   rsvp: { enabled: true, deadline: undefined as string | undefined },
 }
