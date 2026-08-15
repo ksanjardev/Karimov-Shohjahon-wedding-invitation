@@ -68,7 +68,7 @@ export function formatFullDate(date: Date, locale: Locale): string {
   }).format(date)
 }
 
-export function formatWeddingTime(locale: Locale): string {
+export function formatWeddingTime(): string {
   return wedding.time
 }
 

@@ -40,7 +40,7 @@ export function Venue() {
             <div className="hidden sm:block h-8 w-px bg-charcoal/10" />
             <div className="text-center">
               <p className="font-sans text-[10px] uppercase tracking-ultra text-champagne mb-2">{t.time}</p>
-              <p className="font-serif text-lg text-charcoal">{formatWeddingTime(locale)}</p>
+              <p className="font-serif text-lg text-charcoal">{formatWeddingTime()}</p>
             </div>
           </div>
 
