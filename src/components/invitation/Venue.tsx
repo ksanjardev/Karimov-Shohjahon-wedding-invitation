@@ -4,10 +4,11 @@ import { wedding } from '../../config/wedding'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Button } from '../ui/Button'
 import { useI18n } from '../../i18n'
+import { formatFullDate, formatWeddingTime, parseWeddingDate } from '../../utils/dateUtils'
 
 export function Venue() {
   const { t, locale } = useI18n()
-  const formattedDate = new Intl.DateTimeFormat(locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 7, 29))
+  const formattedDate = formatFullDate(parseWeddingDate(), locale)
   return (
     <section className="py-24 sm:py-32 md:py-40 px-6">
       <div className="mx-auto max-w-4xl">
@@ -39,7 +40,7 @@ export function Venue() {
             <div className="hidden sm:block h-8 w-px bg-charcoal/10" />
             <div className="text-center">
               <p className="font-sans text-[10px] uppercase tracking-ultra text-champagne mb-2">{t.time}</p>
-              <p className="font-serif text-lg text-charcoal">{wedding.time}</p>
+              <p className="font-serif text-lg text-charcoal">{formatWeddingTime(locale)}</p>
             </div>
           </div>
 

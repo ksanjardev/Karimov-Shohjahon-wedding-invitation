@@ -5,6 +5,7 @@ import { FloatingParticles } from '../ui/FloatingParticles'
 import { GrainOverlay } from '../ui/GrainOverlay'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useI18n } from '../../i18n'
+import { formatFullDate, formatWeekday, parseWeddingDate } from '../../utils/dateUtils'
 
 interface HeroProps {
   isRevealed: boolean
@@ -13,6 +14,7 @@ interface HeroProps {
 export function Hero({ isRevealed }: HeroProps) {
   const reducedMotion = useReducedMotion()
   const { t, locale } = useI18n()
+  const weddingDate = parseWeddingDate()
 
   const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: reducedMotion ? 0 : 30 },
@@ -98,10 +100,10 @@ export function Hero({ isRevealed }: HeroProps) {
           className="mt-8 sm:mt-10 flex flex-col items-center gap-2"
         >
           <span className="font-sans text-[10px] uppercase tracking-ultra text-champagne/70">
-            {new Intl.DateTimeFormat(locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { weekday: 'long' }).format(new Date(2026, 7, 29))}
+            {formatWeekday(weddingDate, locale)}
           </span>
           <span className="font-serif text-2xl sm:text-3xl font-light tracking-wider">
-            {new Intl.DateTimeFormat(locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2026, 7, 29))}
+            {formatFullDate(weddingDate, locale)}
           </span>
         </motion.div>
       </div>

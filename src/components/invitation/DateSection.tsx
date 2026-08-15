@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { wedding } from '../../config/wedding'
 import { Countdown } from './Countdown'
 import { useI18n } from '../../i18n'
+import { formatMonth, formatWeekday, getWeddingDateParts, parseWeddingDate } from '../../utils/dateUtils'
 
 export function DateSection() {
   const { t, locale } = useI18n()
-  const date = new Date(2026, 7, 29)
-  const localeCode = locale === 'uz' ? 'uz-UZ' : locale === 'ru' ? 'ru-RU' : 'en-GB'
+  const date = parseWeddingDate()
+  const { day, year } = getWeddingDateParts(date)
   return (
     <section className="relative py-24 sm:py-32 md:py-40 px-6 bg-charcoal text-ivory overflow-hidden">
       {/* Subtle texture */}
@@ -37,16 +37,16 @@ export function DateSection() {
           className="flex flex-col items-center gap-2 sm:gap-4"
         >
           <span className="font-sans text-xs sm:text-sm uppercase tracking-widest text-ivory/60">
-            {new Intl.DateTimeFormat(localeCode, { weekday: 'long' }).format(date)}
+            {formatWeekday(date, locale)}
           </span>
           <span className="font-serif text-7xl sm:text-8xl md:text-9xl font-light leading-none text-ivory">
-            {wedding.dayNumber}
+            {day}
           </span>
           <span className="font-serif text-3xl sm:text-4xl font-light italic text-champagne/80">
-            {new Intl.DateTimeFormat(localeCode, { month: 'long' }).format(date)}
+            {formatMonth(date, locale)}
           </span>
           <span className="font-sans text-sm uppercase tracking-ultra text-ivory/50">
-            {wedding.year}
+            {year}
           </span>
         </motion.div>
 
